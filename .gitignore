@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Astro
+.astro
+.playwright-mcp
+
+# Case-study source material (kept local for now)
+/projects/

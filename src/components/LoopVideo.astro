@@ -1,0 +1,26 @@
+---
+// Silent looping clip that only loads and plays while on screen.
+import { videoSrc, posterSrc } from "../lib/links";
+
+interface Props {
+  slug: string;
+  name: string;
+  label: string;
+  class?: string;
+  /** Load right away (for the first video on a page). */
+  eager?: boolean;
+}
+const { slug, name, label, class: className = "", eager = false } = Astro.props;
+---
+
+<video
+  class:list={["block w-full bg-gray-100 object-cover", className]}
+  src={videoSrc(slug, name)}
+  poster={posterSrc(slug, name)}
+  muted
+  loop
+  playsinline
+  preload={eager ? "auto" : "none"}
+  aria-label={label}
+  data-autoplay
+></video>

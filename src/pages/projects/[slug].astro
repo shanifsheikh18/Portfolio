@@ -1,0 +1,283 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Arrow from "../../components/Arrow.astro";
+import LoopVideo from "../../components/LoopVideo.astro";
+import Flow from "../../components/Flow.astro";
+import { projects, type Project } from "../../data/projects";
+import { services } from "../../data/site";
+import { profile } from "../../data/profile";
+import { withBase, bookingHref, bookingIsExternal, projectHref, videoSrc, posterSrc } from "../../lib/links";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+
+const ext = bookingIsExternal ? { target: "_blank", rel: "noopener" } : {};
+const site = Astro.site!;
+const home = withBase("");
+const url = new URL(projectHref(p.slug), site).href;
+const homeUrl = new URL(home, site).href;
+const realProjects = projects.filter((x) => !x.draft);
+const next = realProjects[(realProjects.findIndex((x) => x.slug === p.slug) + 1) % realProjects.length];
+const usedServices = services.filter((s) => p.services.includes(s.id));
+const filmLength = p.film ? `${Math.floor(p.film.seconds / 60)}:${String(p.film.seconds % 60).padStart(2, "0")}` : "";
+
+const title = `${p.title}: ${p.tagline.replace(/\.$/, "")} | Case study by ${profile.name}`;
+const description = p.summary.length > 160 ? `${p.summary.slice(0, 157).replace(/\s+\S*$/, "")}…` : p.summary;
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
+      { "@type": "ListItem", position: 2, name: "Work", item: `${homeUrl}#work` },
+      { "@type": "ListItem", position: 3, name: p.title, item: url },
+    ],
+  },
+  {
+    "@type": "CreativeWork",
+    "@id": `${url}#case-study`,
+    name: `${p.title} case study`,
+    headline: p.tagline,
+    description: p.summary,
+    url,
+    dateCreated: p.year,
+    creator: { "@id": `${homeUrl}#person` },
+    about: {
+      "@type": "SoftwareApplication",
+      name: p.title,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      description: p.solution,
+    },
+    keywords: [...p.stack, p.industry].join(", "),
+  },
+  ...(p.film
+    ? [
+        {
+          "@type": "VideoObject",
+          name: `${p.title} walkthrough`,
+          description: p.summary,
+          thumbnailUrl: new URL(posterSrc(p.slug, p.film.name), site).href,
+          contentUrl: new URL(videoSrc(p.slug, p.film.name), site).href,
+          uploadDate: p.film.uploadDate,
+          duration: `PT${Math.floor(p.film.seconds / 60)}M${p.film.seconds % 60}S`,
+        },
+      ]
+    : []),
+];
+---
+
+<BaseLayout title={title} description={description} image={p.cover} imageAlt={p.coverAlt} ogType="article" jsonLd={jsonLd}>
+  <article style={`--accent:${p.accent}`}>
+    <!-- Header -->
+    <header class="relative overflow-hidden">
+      <div class="grid-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+      <div class="mx-auto max-w-6xl px-5 pt-10 md:pt-14">
+        <nav aria-label="Breadcrumb" class="text-[13px] text-gray-500">
+          <a href={`${home}#work`} class="inline-flex items-center gap-1.5 hover:text-ink"><Arrow dir="left" class="size-3.5" /> All work</a>
+        </nav>
+
+        <div class="mt-8 grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <p class="inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[12px] text-gray-600">
+              <span class="size-2 rounded-full bg-[var(--accent)]"></span>{p.kind}
+              {p.draft && <span class="ml-1 rounded-full bg-amber-100 px-2 text-amber-800">Draft – dev only</span>}
+            </p>
+            <h1 class="mt-5 animate-rise text-5xl font-semibold tracking-tight [animation-delay:60ms] md:text-7xl">{p.title}</h1>
+            <p class="mt-3 animate-rise font-serif text-2xl italic text-gray-500 [animation-delay:120ms] md:text-3xl">{p.tagline}</p>
+            <p class="mt-6 max-w-2xl animate-rise text-base text-gray-600 [animation-delay:180ms] md:text-lg">{p.summary}</p>
+          </div>
+
+          <dl class="grid animate-rise grid-cols-2 content-start gap-x-6 gap-y-5 text-sm [animation-delay:200ms] lg:col-span-4 lg:grid-cols-1 lg:border-l lg:border-line lg:pl-8">
+            <div><dt class="text-[11px] uppercase tracking-[0.14em] text-gray-400">Year</dt><dd class="mt-1 text-ink">{p.year}</dd></div>
+            <div><dt class="text-[11px] uppercase tracking-[0.14em] text-gray-400">Timeline</dt><dd class="mt-1 text-ink">{p.timeline}</dd></div>
+            <div><dt class="text-[11px] uppercase tracking-[0.14em] text-gray-400">Industry</dt><dd class="mt-1 text-ink">{p.industry}</dd></div>
+            <div class="col-span-2 lg:col-span-1"><dt class="text-[11px] uppercase tracking-[0.14em] text-gray-400">My role</dt><dd class="mt-1 text-ink">{p.role}</dd></div>
+          </dl>
+        </div>
+
+        <div class="mt-12 animate-rise overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_30px_60px_-30px_rgb(17_24_39/0.35)] [animation-delay:260ms]">
+          <div class="h-1 rounded-t-xl bg-[var(--accent)]" aria-hidden="true"></div>
+          {p.heroVideo ? (
+            <LoopVideo slug={p.slug} name={p.heroVideo} label={`${p.title} in action`} class="aspect-video rounded-b-xl" eager />
+          ) : p.cover ? (
+            <Image src={p.cover} alt={p.coverAlt} widths={[960, 1436]} sizes="100vw" class="w-full rounded-b-xl" loading="eager" />
+          ) : (
+            <div class="grid-bg !mask-none flex aspect-video items-center justify-center rounded-b-xl"><span class="tag">Placeholder: add a hero video</span></div>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <!-- Highlights -->
+    {p.highlights.length > 0 && (
+      <div class="mx-auto mt-10 max-w-6xl px-5">
+        <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4" data-reveal>
+          {p.highlights.map((h) => (
+            <div class="bg-white p-5 md:p-6">
+              <dt class="sr-only">{h.label}</dt>
+              <dd class="font-serif text-4xl text-ink">{h.value}</dd>
+              <dd class="mt-1 text-[13px] text-gray-500">{h.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
+
+    <!-- Problem / Solution / Result -->
+    <section class="mx-auto max-w-6xl px-5 pt-24" aria-labelledby="psr">
+      <h2 id="psr" class="sr-only">Problem, solution and result</h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="card p-6" data-reveal>
+          <p class="eyebrow"><em>01</em>Problem</p>
+          <p class="mt-4 text-gray-700">{p.problem}</p>
+        </div>
+        <div class="card p-6" data-reveal>
+          <p class="eyebrow"><em>02</em>Solution</p>
+          <p class="mt-4 text-gray-700">{p.solution}</p>
+        </div>
+        <div class="rounded-2xl bg-ink p-6 text-white" data-reveal>
+          <p class="eyebrow !text-gray-400"><em class="!text-indigo-300">03</em>Result</p>
+          <ul class="mt-4 space-y-3">
+            {p.results.map((r) => (
+              <li class="flex gap-3 text-[15px]">
+                <svg class="mt-1 size-4 shrink-0 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+                {r}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Film -->
+    {p.film && (
+      <section class="mx-auto max-w-6xl px-5 pt-24" aria-labelledby="film">
+        <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+          <div>
+            <p class="eyebrow"><em>{filmLength}</em>Walkthrough</p>
+            <h2 id="film" class="mt-3 text-3xl font-semibold tracking-tight">Watch it run, start to finish</h2>
+          </div>
+          <p class="text-sm text-gray-500">Narrated, with sound.</p>
+        </div>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-line bg-black" data-reveal>
+          <video
+            class="aspect-video w-full"
+            src={videoSrc(p.slug, p.film.name)}
+            poster={posterSrc(p.slug, p.film.name)}
+            controls
+            playsinline
+            preload="none"
+            aria-label={`${p.title} narrated walkthrough`}
+          ></video>
+        </div>
+      </section>
+    )}
+
+    <!-- Architecture -->
+    <section class="mx-auto max-w-6xl px-5 pt-24" aria-labelledby="arch">
+      <div class="max-w-2xl" data-reveal>
+        <p class="eyebrow"><em>⌁</em>Architecture</p>
+        <h2 id="arch" class="mt-3 text-3xl font-semibold tracking-tight">How the pieces connect</h2>
+      </div>
+      <div class="mt-8" data-reveal><Flow steps={p.architecture.steps} note={p.architecture.note} /></div>
+      <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Tech stack" data-reveal>
+        {p.stack.map((t) => <li class="tag">{t}</li>)}
+      </ul>
+    </section>
+
+    <!-- Feature sections -->
+    {p.sections.map((s, i) => {
+      const wide = (s.images ?? []).filter((m) => (m.layout ?? "wide") === "wide");
+      const phones = (s.images ?? []).filter((m) => m.layout === "phone");
+      const docs = (s.images ?? []).filter((m) => m.layout === "doc");
+      return (
+        <section id={s.id} class="mx-auto max-w-6xl px-5 pt-28" aria-labelledby={`${s.id}-h`}>
+          <div class="grid gap-6 lg:grid-cols-12 lg:gap-12" data-reveal>
+            <div class="lg:col-span-4">
+              <p class="eyebrow"><em>{String(i + 1).padStart(2, "0")}</em>{s.label}</p>
+              <h2 id={`${s.id}-h`} class="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">{s.headline}</h2>
+            </div>
+            <p class="text-gray-600 lg:col-span-7 lg:col-start-6 lg:pt-7">{s.body}</p>
+          </div>
+
+          {s.video && (
+            <div class="mt-10 overflow-hidden rounded-2xl border border-line" data-reveal>
+              <LoopVideo slug={p.slug} name={s.video} label={`${s.label} in ${p.title}`} class="aspect-video" />
+            </div>
+          )}
+
+          {(wide.length > 0 || docs.length > 0) && (
+            <div class:list={["mt-4 grid gap-4", wide.length + docs.length > 1 && "md:grid-cols-2"]}>
+              {[...wide, ...docs].map((m, n, all) => (
+                <figure class:list={["overflow-hidden rounded-2xl border border-line bg-mist", m.layout === "doc" && "p-4 md:p-8", all.length % 2 === 1 && all.length > 1 && n === 0 && "md:col-span-2"]} data-reveal>
+                  <Image
+                    src={m.src}
+                    alt={m.alt}
+                    widths={[640, 1024, 1600]}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    class:list={["w-full", m.layout === "doc" ? "mx-auto max-h-[640px] w-auto rounded shadow-md" : "aspect-[16/10] object-contain"]}
+                  />
+                  <figcaption class="sr-only">{m.alt}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+
+          {phones.length > 0 && (
+            <div class="mt-4 grid grid-cols-3 gap-3 rounded-2xl border border-line bg-mist p-4 md:gap-6 md:p-10" data-reveal>
+              {phones.map((m) => (
+                <Image src={m.src} alt={m.alt} widths={[240, 390, 585]} sizes="(min-width: 768px) 25vw, 33vw" class="mx-auto w-full max-w-[260px] rounded-[1.4rem] border-4 border-ink shadow-xl" />
+              ))}
+            </div>
+          )}
+        </section>
+      );
+    })}
+
+    <!-- Production notes -->
+    {p.production.length > 0 && (
+      <section class="mx-auto max-w-6xl px-5 pt-28" aria-labelledby="prod">
+        <div class="max-w-2xl" data-reveal>
+          <p class="eyebrow"><em>✓</em>Built for production</p>
+          <h2 id="prod" class="mt-3 text-3xl font-semibold tracking-tight">What keeps it reliable</h2>
+        </div>
+        <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+          {p.production.map((x) => (
+            <div class="border-t border-line pt-5" data-reveal>
+              <h3 class="font-semibold">{x.title}</h3>
+              <p class="mt-2 text-sm text-gray-600">{x.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- CTA + next -->
+    <section class="mx-auto max-w-6xl px-5 pt-28">
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="rounded-3xl bg-ink p-8 text-white md:p-10" data-reveal>
+          <p class="font-serif text-xl italic text-gray-300">Want something like this?</p>
+          <h2 class="mt-2 text-2xl font-semibold !text-white md:text-3xl">Let's map your workflow in 15 minutes.</h2>
+          {usedServices.length > 0 && <p class="mt-3 text-sm text-gray-400">Related services: {usedServices.map((s) => s.title).join(" · ")}</p>}
+          <a href={bookingHref} {...ext} class="btn mt-6 bg-white text-ink hover:bg-gray-100">Book a 15-min call <Arrow /></a>
+        </div>
+        {next && next.slug !== p.slug && (
+          <a href={projectHref(next.slug)} class="group card flex flex-col justify-between overflow-hidden p-8 md:p-10" data-reveal>
+            <p class="eyebrow">Next case study</p>
+            <div class="mt-6">
+              <p class="text-3xl font-semibold tracking-tight group-hover:text-indigo-700">{next.title}</p>
+              <p class="mt-1 font-serif text-lg italic text-gray-500">{next.tagline}</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium">Read it <Arrow class="size-4 transition group-hover:translate-x-0.5" /></span>
+          </a>
+        )}
+      </div>
+    </section>
+  </article>
+</BaseLayout>
