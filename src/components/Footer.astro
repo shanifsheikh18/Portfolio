@@ -1,0 +1,28 @@
+---
+import Logo from "./Logo.astro";
+import { profile } from "../data/profile";
+import { withBase, bookingHref, resumeHref } from "../lib/links";
+
+const home = withBase("");
+const names: Record<string, string> = { x: "X", github: "GitHub", linkedin: "LinkedIn", instagram: "Instagram" };
+const socials = Object.entries(profile.socials).filter(([, href]) => href);
+---
+
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 md:flex-row md:items-center md:justify-between">
+    <div class="space-y-2">
+      <Logo />
+      <p class="text-[13px] text-gray-500">AI tools and web apps that save your team time.</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600">
+      <li><a class="hover:text-ink" href={`${home}#work`}>Work</a></li>
+      <li><a class="hover:text-ink" href={`${home}#services`}>Services</a></li>
+      <li><a class="hover:text-ink" href={bookingHref}>Book a call</a></li>
+      <li><a class="hover:text-ink" href={resumeHref}>Resume</a></li>
+      {socials.map(([name, href]) => (
+        <li><a class="hover:text-ink" href={href} target="_blank" rel="noopener me">{names[name] ?? name}</a></li>
+      ))}
+    </ul>
+  </div>
+  <p class="border-t border-line py-4 text-center text-[12px] text-gray-400">© {new Date().getFullYear()} {profile.name}</p>
+</footer>

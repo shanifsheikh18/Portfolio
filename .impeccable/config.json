@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "src/pages/projects/[slug].astro"
+        ],
+        "createdAt": "2026-12-21T22:37:23.250Z",
+        "reason": "Flat indigo-700 hover text on white, no gradient or neon-on-dark: indigo is the portfolio’s existing brand accent the user asked to keep."
+      }
+    ]
+  }
+}

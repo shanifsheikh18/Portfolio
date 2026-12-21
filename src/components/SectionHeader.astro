@@ -1,0 +1,9 @@
+---
+interface Props { index: string; label: string; title: string; intro?: string; center?: boolean }
+const { index, label, title, intro, center = false } = Astro.props;
+---
+<div class:list={["max-w-2xl", center && "mx-auto text-center"]} data-reveal>
+  <p class="eyebrow"><em>{index}</em>{label}</p>
+  <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-[2.5rem] md:leading-[1.15]" set:html={title} />
+  {intro && <p class="mt-4 text-gray-500">{intro}</p>}
+</div>

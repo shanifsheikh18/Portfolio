@@ -1,0 +1,175 @@
+---
+// Hero showcase: cycles through short clips of each project, with its own
+// title-bar label and proof chips. Videos load one at a time, on their turn.
+import { videoSrc, posterSrc, projectHref } from "../lib/links";
+
+const slides = [
+  { slug: "scopenote", video: "hero-loop", label: "scopenote · AI Studio", alt: "Scopenote's AI agent drafting a claim report", chipA: "Every AI change waits for an accept", chipB: { value: "182", text: "automated tests" } },
+  { slug: "haven-estates", video: "05-n8n-under-the-hood", label: "haven estates · n8n automation", alt: "The Haven Estates n8n workflow running", chipA: "Listings sync automatically every 15 min", chipB: { value: "52", text: "steps in one n8n workflow" } },
+  { slug: "haven-estates", video: "04-ai-assistant", label: "haven estates · AI assistant", alt: "The Haven Estates AI assistant answering with real listings", chipA: "Answers only from real listings", chipB: { value: "123", text: "real listings" } },
+  { slug: "architect-ai", video: "hero-loop", label: "architect.ai · floor-plan editor", alt: "Architect.ai drawing and editing a floor plan", chipA: "Change the plan by typing", chipB: { value: "3 wks", text: "from idea to product" } },
+];
+const SECONDS = 7;
+---
+
+<div class="relative" data-showcase style={`--slide:${SECONDS}s`}>
+  <div class="relative overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_30px_60px_-30px_rgb(17_24_39/0.35)]">
+    <div class="flex items-center gap-1.5 px-2 pb-2 pt-1">
+      <span class="size-2 rounded-full bg-gray-200" aria-hidden="true"></span>
+      <span class="size-2 rounded-full bg-gray-200" aria-hidden="true"></span>
+      <span class="size-2 rounded-full bg-gray-200" aria-hidden="true"></span>
+      <span class="relative ml-2 h-4 flex-1 text-[11px] text-gray-400">
+        {slides.map((s, i) => (
+          <a href={projectHref(s.slug)} class:list={["sc-item absolute inset-0 truncate hover:text-indigo-700", i === 0 && "is-active"]} data-i={i}>
+            {s.label}
+          </a>
+        ))}
+      </span>
+    </div>
+
+    <div class="relative aspect-video overflow-hidden rounded-xl bg-gray-100">
+      {slides.map((s, i) => (
+        <video
+          class:list={["sc-item absolute inset-0 size-full object-cover", i === 0 && "is-active"]}
+          data-i={i}
+          src={i === 0 ? videoSrc(s.slug, s.video) : undefined}
+          data-src={videoSrc(s.slug, s.video)}
+          poster={posterSrc(s.slug, s.video)}
+          muted
+          playsinline
+          preload={i === 0 ? "auto" : "none"}
+          aria-label={s.alt}
+        ></video>
+      ))}
+    </div>
+
+    <div class="flex items-center justify-end gap-2 px-2 pb-1 pt-3" role="tablist" aria-label="Projects in the showcase">
+      {slides.map((s, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? "true" : "false"}
+          aria-label={s.label}
+          class:list={["sc-dot relative h-1.5 w-8 overflow-hidden rounded-full bg-gray-200", i === 0 && "is-active"]}
+          data-dot={i}
+        >
+          <span class="sc-bar absolute inset-y-0 left-0 w-0 rounded-full bg-indigo-600"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Proof chips, one pair per slide -->
+  {slides.map((s, i) => (
+    <>
+      <p class:list={["sc-item absolute -bottom-12 -left-1 flex md:-bottom-5 items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-[12px] text-gray-600 shadow-lg md:-left-8", i === 0 && "is-active"]} data-i={i}>
+        <span class="flex size-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+          <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+        </span>
+        {s.chipA}
+      </p>
+      <p class:list={["sc-item absolute -right-2 -top-4 rounded-xl border border-line bg-white px-3 py-2 text-[12px] text-gray-600 shadow-lg md:-right-6", i === 0 && "is-active"]} data-i={i}>
+        <span class="font-serif text-base text-indigo-600">{s.chipB.value}</span> {s.chipB.text}
+      </p>
+    </>
+  ))}
+</div>
+
+<style>
+  .sc-item { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+  .sc-item.is-active { opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0s; }
+  p.sc-item { transform: translateY(4px); transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s; }
+  p.sc-item.is-active { transform: none; transition-delay: 0.15s, 0.15s, 0s; }
+
+  .sc-dot.is-active .sc-bar { animation: sc-fill var(--slide) linear forwards; }
+  [data-showcase].is-paused .sc-dot.is-active .sc-bar { animation-play-state: paused; }
+  @keyframes sc-fill { from { width: 0; } to { width: 100%; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc-dot.is-active .sc-bar { animation: none; width: 100%; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-showcase]").forEach((root) => {
+    const ms = parseFloat(getComputedStyle(root).getPropertyValue("--slide")) * 1000 || 7000;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const videos = [...root.querySelectorAll<HTMLVideoElement>("video[data-i]")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+    const count = videos.length;
+    let current = 0;
+    let timer = 0;
+    let started = 0;
+    let remaining = ms;
+    let hovering = false;
+    let visible = false;
+
+    const load = (v: HTMLVideoElement) => {
+      if (!v.getAttribute("src")) {
+        v.src = v.dataset.src!;
+        v.preload = "auto";
+      }
+    };
+
+    const show = (i: number) => {
+      current = (i + count) % count;
+      root.querySelectorAll<HTMLElement>("[data-i]").forEach((el) => el.classList.toggle("is-active", Number(el.dataset.i) === current));
+      dots.forEach((d, n) => {
+        d.classList.toggle("is-active", n === current);
+        d.setAttribute("aria-selected", String(n === current));
+        // restart the progress bar
+        const bar = d.firstElementChild as HTMLElement;
+        bar.style.animation = "none";
+        void bar.offsetWidth;
+        bar.style.animation = "";
+      });
+      videos.forEach((v, n) => {
+        if (n === current) {
+          load(v);
+          v.currentTime = 0;
+          if (!reduce) v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+      load(videos[(current + 1) % count]); // warm up the next clip
+      remaining = ms;
+      schedule();
+    };
+
+    const running = () => !reduce && visible && !hovering && !document.hidden;
+
+    function schedule() {
+      clearTimeout(timer);
+      root.classList.toggle("is-paused", !running());
+      if (!running()) return;
+      started = performance.now();
+      timer = window.setTimeout(() => show(current + 1), remaining);
+    }
+
+    const pause = () => {
+      if (running()) remaining -= performance.now() - started;
+      clearTimeout(timer);
+    };
+
+    const update = () => {
+      const v = videos[current];
+      if (running()) {
+        v.play().catch(() => {});
+        schedule();
+      } else {
+        v.pause();
+        root.classList.add("is-paused");
+      }
+    };
+
+    root.addEventListener("mouseenter", () => { pause(); hovering = true; update(); });
+    root.addEventListener("mouseleave", () => { hovering = false; update(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); update(); });
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) pause(); visible = e.isIntersecting; update(); }, { threshold: 0.3 }).observe(root);
+
+    dots.forEach((d, n) => d.addEventListener("click", () => show(n)));
+    videos.forEach((v) => v.addEventListener("ended", () => { if (videos[current] === v) { v.currentTime = 0; v.play().catch(() => {}); } }));
+    if (reduce) root.classList.add("is-paused");
+  });
+</script>
