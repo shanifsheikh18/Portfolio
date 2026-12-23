@@ -7,9 +7,12 @@ export const profile = {
   name: "Shanif Nadeem",
   jobTitle: "AI & Full-Stack Engineer",
   headline: "AI agents, automation and full-stack web apps",
-  /** Canonical one-line bio: reused in meta tags, structured data and llms.txt. */
+  /** Canonical one-line bio: reused in structured data and llms.txt. */
   description:
     "Shanif Nadeem is an AI and full-stack engineer with 5 years of experience building AI agents, RAG assistants, n8n automations, data pipelines and full-stack web apps for teams in the US and UK.",
+  /** Short version for Google results and link previews. Keep it under 125 characters. */
+  metaDescription:
+    "Shanif Nadeem builds AI agents, chatbots, automations and web apps for teams in the US and UK. 5 years of experience.",
   image: profileImg,
   email: "shanifsheikh.18@gmail.com",
   location: "Pakistan",
