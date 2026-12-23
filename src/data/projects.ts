@@ -122,7 +122,7 @@ const allProjects: Project[] = [
     title: "Scopenote",
     tagline: "Walk the roof. The agent writes it up.",
     summary:
-      "An AI agent for independent property adjusters. It turns an inspection's voice memos, photos and carrier assignment into a claim report written in the adjuster's own words, and every later AI change waits for their accept.",
+      "An AI agent for people who inspect property damage for insurance companies. It turns their voice notes and photos into a claim report in their own words. After that, every AI change waits for their approval.",
     kind: "Client project",
     year: "2026",
     industry: "Insurance · Property claims",
@@ -145,8 +145,8 @@ const allProjects: Project[] = [
       "Built in 1 week, with 182 automated tests",
     ],
     highlights: [
-      { value: "0", label: "AI edits applied without the adjuster's accept" },
-      { value: "6", label: "Report sections drafted from the adjuster's evidence" },
+      { value: "0", label: "AI edits made without the adjuster's approval" },
+      { value: "6", label: "Report sections written from the adjuster's notes and photos" },
       { value: "2", label: "Export formats, Word and PDF" },
       { value: "182", label: "Automated tests across agent, editor and exports" },
     ],
@@ -162,22 +162,22 @@ const allProjects: Project[] = [
         { kind: "human", label: "Adjuster accepts", detail: "Every AI change is a tracked suggestion" },
         { kind: "output", label: "Word & PDF export", detail: "Blocked until all suggestions are resolved" },
       ],
-      note: "A backup model takes over when the main one is overloaded or slow, and a scripted mode replays prepared conversations with no outside calls for demos.",
+      note: "If the main AI model is busy or slow, a backup model takes over. There is also a demo mode that replays prepared chats without calling any outside service.",
     },
     production: [
-      { title: "Human approval by design", body: "In the workspace, the agent's only way to touch the report is to propose a tracked change. Nothing lands until the adjuster accepts it." },
-      { title: "Model fallback", body: "If the main model is overloaded or slow, a backup model takes over so the adjuster isn't left waiting mid-report." },
-      { title: "Guardrails on wording", body: "The agent describes what the evidence shows and never says covered, denied or payable. Wording that reads like a coverage decision is flagged." },
-      { title: "Export gate", body: "Export waits until every suggestion is resolved, so a half-reviewed report can't leave the desk." },
-      { title: "Scoped data", body: "Each account sees only its own claims, with every claim's files stored beside it." },
-      { title: "Tested", body: "182 automated tests cover the agent, the editor and both export formats." },
+      { title: "Human approval by design", body: "In the report editor, the AI can only suggest changes. Nothing in the report changes until the adjuster accepts it." },
+      { title: "Model fallback", body: "If the main AI model is busy or slow, a backup model takes over, so the adjuster does not have to wait." },
+      { title: "Guardrails on wording", body: "The AI only describes what the photos and notes show. It never says if a claim is covered, denied or payable. Any wording that sounds like that is flagged." },
+      { title: "Export gate", body: "The report cannot be exported until every suggestion is accepted or rejected. This stops half-checked reports from going out." },
+      { title: "Scoped data", body: "Each account can only see its own claims and files." },
+      { title: "Tested", body: "182 automated tests check the AI agent, the editor and both export formats." },
     ],
     sections: [
       {
         id: "studio",
         label: "AI Studio",
-        headline: "Drop in the inspection. The agent files it by area.",
-        body: "A new claim opens in the AI Studio, a chat beside a live preview of the report. The adjuster drops in everything from the site visit. The agent reads the carrier assignment, transcribes the memos with timestamps, describes each photo, and files every item into a folder per area of the house. As it picks up the claim details, the preview's missing fields fill in one by one.",
+        headline: "Add the inspection files. The AI sorts them by area.",
+        body: "A new claim opens as a chat, with a live preview of the report beside it. The adjuster adds all the files from the site visit. The AI reads the assignment, turns voice notes into text and describes each photo. It then puts each file in a folder for that area of the house. The missing claim details fill in as it finds them.",
         video: "03-ai-studio",
         images: [
           { src: sFiles, alt: "Five inspection files attached in the AI Studio chat" },
@@ -188,7 +188,7 @@ const allProjects: Project[] = [
         id: "asks",
         label: "Asks like a colleague",
         headline: "When something's missing, it asks.",
-        body: "Most questions arrive as answer cards the adjuster clicks or picks with keys 1 to 4. In this claim it asked one question, which part of the roof sits above the bedroom ceiling stain, and the report plan updated as soon as it was answered. Create report only turns on once the plan and claim details are complete.",
+        body: "Most questions appear as cards with answers to choose from. The adjuster can click one or press keys 1 to 4. In this claim, the AI asked one question: which part of the roof is above the stain on the bedroom ceiling? The report plan updated right after the answer. The report can only be created when the plan and claim details are complete.",
         video: "04-asks-like-a-colleague",
         images: [
           { src: sAnswer, alt: "Answer card asking which part of the roof is above the bedroom stain" },
@@ -199,7 +199,7 @@ const allProjects: Project[] = [
         id: "writing",
         label: "Report writing",
         headline: "The adjuster's own words become the report.",
-        body: "The report is written section by section: claim summary, loss description, cause of loss, damage by area, recommendations and adjuster notes. The counts spoken on the roof (11 hits on the front slope, 14 on the rear) arrive as sentences in the Roof section.",
+        body: "The AI writes the report one section at a time: claim summary, loss description, cause of loss, damage by area, recommendations and notes. It uses what the adjuster said. For example, they counted 11 hail hits on the front of the roof and 14 on the rear, and both numbers appear in the Roof section.",
         video: "05-your-own-words",
         images: [
           { src: sWriting, alt: "The report being written section by section" },
@@ -210,7 +210,7 @@ const allProjects: Project[] = [
         id: "review",
         label: "Ask AI & review",
         headline: "Every change waits for an accept.",
-        body: "Ask AI takes requests by typing or by voice. Each change shows up struck and underlined, like a colleague's tracked suggestion, and in a review list beside it. The adjuster accepts or rejects each one, or all at once, and can undo.",
+        body: "The adjuster can ask for a change by typing or speaking. The old text is crossed out and the new text is underlined, like tracked changes in Word. The adjuster can accept or reject each change, or all of them at once, and can undo.",
         video: "06-review-every-change",
         images: [
           { src: sTracked, alt: "A suggested change struck and underlined, with Accept and Reject" },
@@ -220,8 +220,8 @@ const allProjects: Project[] = [
       {
         id: "export",
         label: "Export",
-        headline: "A file the carrier can open today.",
-        body: "Export makes Word and PDF files with every photo placed under the area it documents.",
+        headline: "Reports in Word and PDF.",
+        body: "The adjuster can export the report as a Word or PDF file. Each photo appears under the area it shows.",
         video: "07-export",
         images: [
           { src: sExport, alt: "The Export menu: Word document or PDF" },
@@ -231,8 +231,8 @@ const allProjects: Project[] = [
       {
         id: "product",
         label: "Claims list, themes & site",
-        headline: "Calm for a long night of reports.",
-        body: "Adjusters search and filter every claim in one quiet list. The app has light, dark and system themes, and the marketing site, built around a storm-slate ground and one hail-amber accent, reads as well on a phone as on a desk.",
+        headline: "A simple app that is easy to read at night.",
+        body: "Adjusters can search and filter all their claims in one list. The app has light and dark themes, and can also follow the computer's setting. I also designed the marketing website, which works well on phones and computers.",
         video: "02-landing-page",
         images: [
           { src: sClaims, alt: "The claims list with search, filters and pages" },
@@ -252,7 +252,7 @@ const allProjects: Project[] = [
     title: "Haven Estates",
     tagline: "Property search in plain words, answered from real listings.",
     summary:
-      "A property website where visitors search in plain language and ask an AI assistant about real listings, with one n8n workflow running ingestion, embedding sync, search and chat behind it.",
+      "A property website where people search in plain words and ask an AI assistant about real listings. One n8n workflow adds new listings, keeps the search up to date and runs the chat.",
     kind: "Product I designed and built",
     year: "2026",
     industry: "Real estate",
@@ -276,9 +276,9 @@ const allProjects: Project[] = [
     ],
     highlights: [
       { value: "123", label: "Real listings across 6 Saudi cities" },
-      { value: "52", label: "Nodes in one n8n workflow, in 5 sections" },
-      { value: "15 min", label: "Automatic embedding sync" },
-      { value: "1", label: "Embedding call per search, no LLM" },
+      { value: "52", label: "Steps in one n8n workflow" },
+      { value: "15 min", label: "Longest wait before a new listing is searchable" },
+      { value: "1", label: "Small AI call per search" },
     ],
     services: ["rag", "automation", "web"],
     stack: ["n8n", "Google Gemini", "Supabase pgvector", "PostgreSQL", "FastAPI", "React 19", "Vite", "Tailwind CSS 4", "Leaflet", "OpenStreetMap"],
@@ -291,20 +291,20 @@ const allProjects: Project[] = [
         { kind: "data", label: "Supabase pgvector", detail: "Vectors only, synced every 15 min" },
         { kind: "data", label: "PostgreSQL", detail: "Single source of truth + chat memory" },
       ],
-      note: "Every 15 minutes, new and changed listings are embedded in batches of 50, paced for the free Gemini tier, and swapped into Supabase in one transaction.",
+      note: "Every 15 minutes, new and changed listings are prepared for AI search in groups of 50. The timing keeps it within Gemini's free plan. The search data is then updated in one step.",
     },
     production: [
-      { title: "Grounded answers", body: "The assistant can only show listings read from the database, so it never invents prices or details." },
-      { title: "One source of truth", body: "PostgreSQL holds the listings; Supabase holds only vectors, swapped in a single transaction so search never sees half an update." },
-      { title: "Cost control", body: "Embedding calls are batched and paced to stay inside the free Gemini quota, and search runs without a chat model." },
-      { title: "Lead capture", body: "When a visitor wants an agent, the assistant collects their contact details in the chat." },
+      { title: "Grounded answers", body: "The assistant can only show listings from the database, so it never makes up prices or details." },
+      { title: "One source of truth", body: "All listings are stored in one main database. The search data is a copy that updates in one step, so visitors never see a half-finished update." },
+      { title: "Cost control", body: "AI calls are grouped and timed to stay within Gemini's free plan. Search does not use a chat model, which keeps it cheap." },
+      { title: "Lead capture", body: "When a visitor wants to talk to an agent, the assistant asks for their contact details in the chat." },
     ],
     sections: [
       {
         id: "smart-search",
         label: "Smart search",
         headline: "Type “villa riyadh” and the matching homes appear.",
-        body: "The hero search sends the text to an n8n webhook. Known words become filters (city, district, type, rent or sale, “3 bed”, “under 60k”), then one Gemini embedding call ranks the matches in Supabase. No chat model is involved, so it's fast and cheap.",
+        body: "Visitors type what they want in the search bar. Words the system knows become filters, such as the city, the type of home, “3 bed” or “under 60k”. One small AI call then puts the best matches first. It does not use a chat model, so it is fast and cheap.",
         video: "03-smart-search",
         images: [
           { src: hSearch, alt: "Search modal showing villas in Riyadh" },
@@ -314,8 +314,8 @@ const allProjects: Project[] = [
       {
         id: "assistant",
         label: "AI assistant",
-        headline: "Ask in your own words. Get real property cards back.",
-        body: "The assistant is an n8n AI agent on Gemini. It decides when to search, writes a query plus filters, and calls a listing-search sub-workflow backed by pgvector. It can also search near a place using OpenStreetMap geocoding. Conversation memory lives in Postgres.",
+        headline: "Ask in your own words. Get real listings back.",
+        body: "The assistant is an AI agent built with n8n and Gemini. It decides when to search, chooses the right filters and shows matching homes from the database. It can also find homes near a place you name. It remembers the conversation, so visitors do not have to repeat themselves.",
         video: "04-ai-assistant",
         images: [
           { src: hChat, alt: "Chat reply with numbered property cards" },
@@ -327,7 +327,7 @@ const allProjects: Project[] = [
         id: "automation",
         label: "Powered by n8n",
         headline: "One workflow, five jobs.",
-        body: "An ingest webhook upserts listings into PostgreSQL. A scheduled sync embeds new and changed listings and swaps them into Supabase. A chat webhook runs the agent, a sub-workflow serves its search tool, and a search webhook powers the hero search.",
+        body: "One n8n workflow does all the work behind the site. It saves new listings to the database, keeps the AI search up to date, runs the chat assistant, finds listings for the assistant and answers searches from the home page.",
         video: "05-n8n-under-the-hood",
         images: [
           { src: hN8n, alt: "The whole n8n workflow, sections A to E" },
@@ -338,7 +338,7 @@ const allProjects: Project[] = [
         id: "browse",
         label: "Browse & map",
         headline: "Real listings, filtered in a click, next to a live map.",
-        body: "City, district, type, price, area and bedrooms all filter in one bar, and the URL updates so a search can be shared. Results sit beside a clustered map with price pins, and every listing has its own page.",
+        body: "Visitors can filter by city, district, type, price, area and bedrooms in one bar. The page link changes with the filters, so a search can be shared. Results appear next to a map with prices on it, and every listing has its own page.",
         video: "02-list-view",
         images: [
           { src: hHome, alt: "Haven Estates home page" },
@@ -356,7 +356,7 @@ const allProjects: Project[] = [
     title: "Architect.ai",
     tagline: "Every house starts as a line.",
     summary:
-      "A floor-plan editor in the browser: draw walls and measured rooms appear. Change the plan by dragging it, by asking in plain words, or by uploading a drawing for AI to read.",
+      "A floor-plan editor that runs in the browser. You draw walls, and rooms appear with their real sizes. You can change the plan by dragging, by typing what you want, or by uploading a drawing for AI to read.",
     kind: "Product I designed and built",
     year: "2026",
     industry: "PropTech · Architecture",
@@ -379,9 +379,9 @@ const allProjects: Project[] = [
     ],
     highlights: [
       { value: "3 wks", label: "From brief to working product" },
-      { value: "~80 B", label: "Sent per edit, not the whole plan" },
-      { value: "3", label: "Ways in: draw, generate or upload" },
-      { value: "1", label: "Geometry engine shared by browser, server and AI" },
+      { value: "~80 B", label: "Data sent per edit, not the whole plan" },
+      { value: "3", label: "Ways to start: draw, generate or upload" },
+      { value: "1", label: "Set of drawing rules shared by browser, server and AI" },
     ],
     services: ["ai-agents", "web"],
     stack: ["TypeScript", "React", "Vite", "Tailwind CSS 4", "Zustand", "NestJS", "Prisma", "PostgreSQL", "Google Gemini", "Zod", "pdfkit"],
@@ -394,19 +394,19 @@ const allProjects: Project[] = [
         { kind: "data", label: "PostgreSQL", detail: "Plans and variations via Prisma" },
         { kind: "output", label: "PDF & share link", detail: "True-scale sheets, view-only links" },
       ],
-      note: "The canvas sends a small operation, about 80 bytes, instead of the whole document. The server replays it through the same functions, validates it and saves it, so browser, server and chat never disagree about where a wall is.",
+      note: "When you edit a plan, the app sends only that small change (about 80 bytes), not the whole plan. The server runs the same change with the same code, checks it and saves it. This way the browser, the server and the AI chat always agree on where each wall is.",
     },
     production: [
-      { title: "Validated on the server", body: "Every edit is replayed through the same geometry code on the server before it's saved." },
-      { title: "AI with limits", body: "The AI gathers requirements and reads drawings; a deterministic layout solver draws the walls, so plans stay exact." },
-      { title: "Cheap to change your mind", body: "A whole chat edit is one undo step, and dragging a wall resizes the rooms on both sides without breaking the drawing." },
+      { title: "Validated on the server", body: "The server repeats every edit with the same code and checks it before saving." },
+      { title: "AI with limits", body: "The AI asks what you need and reads your drawings. It never draws the walls itself. Fixed rules do that, so the sizes stay exact." },
+      { title: "Cheap to change your mind", body: "One undo takes back a whole chat edit. When you drag a wall, the rooms on both sides change size and the plan stays correct." },
     ],
     sections: [
       {
         id: "draw",
         label: "Draw",
-        headline: "Click, move, click. Rooms appear, measured.",
-        body: "Walls snap and join, and a room appears with its area. Drag a shared wall and the rooms on either side resize with it. Add a furnished room and drag it into place; doors are cut where it joins.",
+        headline: "Draw the walls. Rooms appear with their sizes.",
+        body: "Walls join together as you draw, and each room shows its area. Drag a wall between two rooms and both change size. You can also add a room with furniture and drag it into place. Doors are added where it joins.",
         video: "draw-walls",
         images: [
           { src: aEditor, alt: "A furnished, measured family home in the editor" },
@@ -418,7 +418,7 @@ const allProjects: Project[] = [
         id: "chat",
         label: "Edit by chat",
         headline: "“Turn the laundry into a second bathroom.”",
-        body: "Ask for a change in plain words. The assistant edits the real plan through the same engine as the canvas, and one undo takes the whole change back.",
+        body: "Ask for a change in plain words, and the assistant edits the real plan. One undo takes the whole change back.",
         video: "edit-by-chat",
         images: [
           { src: aSplitChat, alt: "Chat panel editing the plan" },
@@ -428,8 +428,8 @@ const allProjects: Project[] = [
       {
         id: "generate",
         label: "Generate a plan",
-        headline: "Say how many bedrooms. Get a measured floor.",
-        body: "Pick a shape and confirm the rooms, and a layout solver draws the floor, measured and furnished. The AI gathers the requirements; it never draws the walls.",
+        headline: "Say how many bedrooms. Get a full floor plan.",
+        body: "Choose a shape and confirm the rooms. The app then draws the floor plan with sizes and furniture. The AI only collects what you need. The walls are drawn by fixed rules, not by the AI.",
         video: "generate-plan",
         images: [{ src: aGenerate, alt: "A generated, furnished floor plan" }],
       },
@@ -437,7 +437,7 @@ const allProjects: Project[] = [
         id: "upload",
         label: "Upload a plan",
         headline: "A photo of a drawing becomes an editable plan.",
-        body: "Drop in a PDF or photo. Gemini reads the rooms, doors and printed sizes and works out the scale.",
+        body: "Upload a PDF or a photo of a drawing. Gemini reads the rooms, doors and printed sizes, and works out the scale.",
         video: "upload-plan",
         images: [
           { src: aUploadSource, alt: "The drawing that was uploaded", layout: "doc" },
@@ -447,8 +447,8 @@ const allProjects: Project[] = [
       {
         id: "export",
         label: "Export & share",
-        headline: "A sheet a builder can use.",
-        body: "Every floor exports as a PDF at true architectural scale, with a title block and scale bar. A view-only link opens the live plan without an account.",
+        headline: "A PDF plan that a builder can use.",
+        body: "Every floor can be exported as a PDF at true scale, with a title block and a scale bar. You can also share a link, so others can view the plan without an account.",
         video: "export-and-share",
         images: [
           { src: aSheet, alt: "The exported PDF plan sheet", layout: "doc" },
@@ -459,8 +459,8 @@ const allProjects: Project[] = [
       {
         id: "product",
         label: "Dashboard, engine & site",
-        headline: "Three ways in, one engine underneath.",
-        body: "“What are you drawing?” offers generate, draw or upload. The marketing site is built like an architect's title block: hairline rules, dimension labels and one surveyor's orange.",
+        headline: "Three ways to start, all in one editor.",
+        body: "You can start by generating a plan, drawing one or uploading one. All three use the same editor. I also designed the marketing website, which looks like an architect's drawing.",
         video: "marketing-site",
         images: [
           { src: aDashboard, alt: "The projects dashboard" },

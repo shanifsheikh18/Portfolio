@@ -9,7 +9,7 @@ import HeroShowcase from "../components/HeroShowcase.astro";
 import { profile, experience, education, skills } from "../data/profile";
 import { projects, getProject } from "../data/projects";
 import { services, engagements, principles, process, faqs } from "../data/site";
-import { withBase, bookingHref, bookingIsExternal, resumeHref, projectHref } from "../lib/links";
+import { withBase, bookingHref, bookingIsExternal, resumeHref, resumeAttrs, projectHref } from "../lib/links";
 
 const ext = bookingIsExternal ? { target: "_blank", rel: "noopener" } : {};
 const homeUrl = new URL(withBase(""), Astro.site).href;
@@ -103,7 +103,7 @@ const jsonLd = [
         {profile.openToRoles && (
           <p class="mt-6 animate-rise text-[13px] text-gray-500 [animation-delay:320ms]">
             Hiring? I'm also open to full-time remote roles.{" "}
-            <a href={resumeHref} class="font-medium text-ink underline decoration-gray-300 underline-offset-4 hover:decoration-indigo-600">View my resume</a>
+            <a href={resumeHref} {...resumeAttrs} class="font-medium text-ink underline decoration-gray-300 underline-offset-4 hover:decoration-indigo-600">View my resume</a>
           </p>
         )}
       </div>
@@ -261,7 +261,7 @@ const jsonLd = [
           ))}
         </ul>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href={resumeHref} class="btn btn-ghost">Resume</a>
+          <a href={resumeHref} {...resumeAttrs} class="btn btn-ghost">Resume</a>
           {profile.socials.github && <a href={profile.socials.github} target="_blank" rel="noopener me" class="btn btn-ghost">GitHub <Arrow dir="up-right" /></a>}
           {profile.socials.linkedin && <a href={profile.socials.linkedin} target="_blank" rel="noopener me" class="btn btn-ghost">LinkedIn <Arrow dir="up-right" /></a>}
         </div>

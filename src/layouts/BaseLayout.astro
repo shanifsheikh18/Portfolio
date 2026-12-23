@@ -4,39 +4,39 @@ import { getImage } from "astro:assets";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import shareImage from "../assets/share-image.jpg";
 import { profile, experience, education, allSkills } from "../data/profile";
 import { withBase } from "../lib/links";
 
 interface Props {
   title?: string;
   description?: string;
-  /** Social preview image (defaults to the profile photo). */
+  /** Social preview image (defaults to the wide share image). */
   image?: ImageMetadata;
   imageAlt?: string;
   /** Extra JSON-LD nodes for this page. */
   jsonLd?: Record<string, unknown>[];
   ogType?: "website" | "profile" | "article";
+  /** Keep the page out of search results (e.g. the 404 page). */
+  noindex?: boolean;
 }
 
 const {
   title = `${profile.name} – ${profile.jobTitle}`,
   description = profile.description,
-  image,
-  imageAlt,
+  image = shareImage,
+  imageAlt = `${profile.name}, ${profile.jobTitle}`,
   jsonLd = [],
   ogType = "website",
+  noindex = false,
 } = Astro.props;
 
 const site = Astro.site!;
 const homeUrl = new URL(withBase(""), site).href;
 const canonical = new URL(Astro.url.pathname, site).href;
 
-const og = image
-  ? await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 80 })
-  : await getImage({ src: profile.image, width: 600, height: 600, format: "jpg", quality: 80 });
+const og = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 80 });
 const ogImage = new URL(og.src, site).href;
-const ogW = image ? 1200 : 600;
-const ogH = image ? 630 : 600;
 
 const sameAs = Object.values(profile.socials).filter(Boolean);
 const current = experience.find((job) => job.end === "Present" && !job.independent);
@@ -83,7 +83,7 @@ const graph = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+    <meta name="robots" content={noindex ? "noindex" : "index, follow, max-image-preview:large, max-video-preview:-1"} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
@@ -97,10 +97,10 @@ const graph = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content={String(ogW)} />
-    <meta property="og:image:height" content={String(ogH)} />
-    <meta property="og:image:alt" content={imageAlt ?? `Portrait of ${profile.name}`} />
-    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />

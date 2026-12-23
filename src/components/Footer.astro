@@ -1,7 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import { profile } from "../data/profile";
-import { withBase, bookingHref, resumeHref } from "../lib/links";
+import { withBase, bookingHref, resumeHref, resumeAttrs } from "../lib/links";
 
 const home = withBase("");
 const names: Record<string, string> = { x: "X", github: "GitHub", linkedin: "LinkedIn", instagram: "Instagram" };
@@ -18,7 +18,7 @@ const socials = Object.entries(profile.socials).filter(([, href]) => href);
       <li><a class="hover:text-ink" href={`${home}#work`}>Work</a></li>
       <li><a class="hover:text-ink" href={`${home}#services`}>Services</a></li>
       <li><a class="hover:text-ink" href={bookingHref}>Book a call</a></li>
-      <li><a class="hover:text-ink" href={resumeHref}>Resume</a></li>
+      <li><a class="hover:text-ink" href={resumeHref} {...resumeAttrs}>Resume</a></li>
       {socials.map(([name, href]) => (
         <li><a class="hover:text-ink" href={href} target="_blank" rel="noopener me">{names[name] ?? name}</a></li>
       ))}

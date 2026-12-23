@@ -12,7 +12,9 @@ export const mailto = (subject: string) =>
 export const bookingHref = profile.bookingUrl || mailto("15-min discovery call");
 export const bookingIsExternal = Boolean(profile.bookingUrl);
 
-export const resumeHref = profile.resumeUrl || mailto("Resume request");
+export const resumeHref = profile.resumeUrl ? withBase(profile.resumeUrl) : mailto("Resume request");
+/** Open the PDF in a new tab; the email fallback stays in the same one. */
+export const resumeAttrs = profile.resumeUrl ? { target: "_blank", rel: "noopener" } : {};
 
 export const projectHref = (slug: string) => withBase(`projects/${slug}/`);
 export const videoSrc = (slug: string, name: string) => withBase(`projects/${slug}/${name}.mp4`);

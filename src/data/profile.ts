@@ -12,14 +12,13 @@ export const profile = {
     "Shanif Nadeem is an AI and full-stack engineer with 5 years of experience building AI agents, RAG assistants, n8n automations, data pipelines and full-stack web apps for teams in the US and UK.",
   image: profileImg,
   email: "shanifsheikh.18@gmail.com",
-  phone: "+92 309 8680282",
   location: "Pakistan",
   yearsExperience: 5,
   workingHours: "Hours set around US clients first, then UK clients",
   /** Google Calendar booking page. Leave "" to fall back to an email link. */
   bookingUrl: "",
-  /** Resume PDF, e.g. "/Portfolio/resume.pdf". Leave "" to fall back to an email request. */
-  resumeUrl: "",
+  /** Resume PDF in public/ (path without the deploy base). Leave "" to fall back to an email request. */
+  resumeUrl: "Shanif-Nadeem-Resume.pdf",
   openToRoles: true,
   about: [
     "Hi, I'm Shanif. I'm an AI engineer from Pakistan with 5 years of experience building websites and apps.",
@@ -34,7 +33,7 @@ export const profile = {
   socials: {
     x: "",
     github: "https://github.com/shanifsheikh18",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/shanif-nadeem-62096b228",
     instagram: "",
   },
 };

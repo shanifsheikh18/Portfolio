@@ -29,3 +29,6 @@ dist-ssr
 
 # Case-study source material (kept local for now)
 /projects/
+
+# Private resume source (has phone number); the public copy is in public/
+/resume/
